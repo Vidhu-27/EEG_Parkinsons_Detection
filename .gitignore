@@ -1,0 +1,41 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Massive EEG Clinical Datasets
+data/
+*.eeg
+*.vhdr
+*.vmrk
+*.edf
+*.bdf
+
+# Temporary Workspaces
+colab_upload.zip
+eeg_bids_ds002778.zip
+temp/
+tmp/
+
+# OS Dependencies
+.DS_Store
+Thumbs.db
+
+# AI Tools & Logs
+AI_Logs/
+Project_Summary.md
+
+# Large Archives / Zips
+*.zip
+
+# Trained Model Binaries
+models/
+
+# Complete Test Datasets Folder
+test data/

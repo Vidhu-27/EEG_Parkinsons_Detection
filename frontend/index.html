@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkinson's EEG Diagnostic AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob primary"></div>
+        <div class="blob secondary"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>AI Diagnostic <span class="accent">Engine</span></h1>
+            <p>Upload a patient's EEG data array to run a high-precision ML wave power analysis.</p>
+        </header>
+
+        <section class="upload-panel glass-panel">
+            <div id="drop-zone" class="drop-zone">
+                <div class="upload-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                </div>
+                <h3>Drag & Drop Clinical Files</h3>
+                <p>Supports <b>.eeg</b> (Requires .vhdr & .vmrk sidecars), <b>.edf</b>, <b>.bdf</b></p>
+                <input type="file" id="file-input" multiple hidden>
+                <button id="browse-btn" class="btn-primary">Browse Files</button>
+            </div>
+            
+            <div id="file-list" class="file-list hidden">
+                <h4>Queued Payloads:</h4>
+                <ul id="files-ul"></ul>
+                <button id="analyze-btn" class="btn-glow">Run Deep Analysis</button>
+            </div>
+        </section>
+
+        <!-- Loading State Panel -->
+        <section id="loading-state" class="glass-panel hidden">
+            <div class="loader-pulse"></div>
+            <h3>Extracting PSD Features...</h3>
+            <p>Mapping to Universal 10-20 array and capturing Alpha/Beta/Gamma energy blocks.</p>
+        </section>
+
+        <!-- Results Evaluation Panel -->
+        <section id="results-panel" class="glass-panel results hidden">
+            <h2>Analysis Summary</h2>
+            <div class="score-card">
+                <p>Parkinson's Likelihood</p>
+                <h1 id="prob-percentage">0%</h1>
+            </div>
+            <div class="verdict-box">
+                <h3 id="verdict-text">Diagnosis Pending...</h3>
+                <p id="filename-text">File: none</p>
+            </div>
+            
+            <div class="details-grid hidden" id="details-grid">
+                <div class="detail-item"><strong>Epochs Scanned:</strong> <span id="val-epochs">0</span></div>
+                <div class="detail-item"><strong>Signal Length:</strong> <span id="val-duration">0</span> sec</div>
+                <div class="detail-item"><strong>Data Points:</strong> <span id="val-features">0</span></div>
+                <div class="detail-item"><strong>Alpha/Beta PSD Ratio:</strong> <span id="val-ratio">0</span></div>
+            </div>
+
+            <div class="ensemble-matrix hidden" id="ensemble-matrix">
+                <h4>Base Estimator Prediction Output</h4>
+                <div class="ensemble-cells">
+                    <div class="e-cell">Support Vector Machine<br><span id="e-svm">0%</span></div>
+                    <div class="e-cell">Bagging Classifier<br><span id="e-bg">0%</span></div>
+                    <div class="e-cell">Random Forest<br><span id="e-rf">0%</span></div>
+                    <div class="e-cell">Logistic Regression<br><span id="e-lr">0%</span></div>
+                </div>
+                <p style="margin-top: 1rem; color: #10B981; font-weight: 600;">Assigned Biological Patient Cluster: <strong id="e-cluster" style="color: #00E5FF;">Unknown</strong></p>
+            </div>
+
+            <div class="xai-container hidden" id="xai-container">
+                <h3>XAI Reasoning Matrix</h3>
+                <img id="xai-img" src="" alt="Live Patient Brainwave Analysis Graphic Plot">
+            </div>
+
+            <button id="reset-btn" class="btn-secondary">Test Another Patient</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
